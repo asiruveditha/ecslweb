@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Election Commission of Sri Lanka | මැතිවරණ කොමිෂන් සභාව | இலங்கைத் தேர்தல் ஆணைக்குழு</title>
+  <!-- Google Fonts: Inter, Noto Sans Sinhala, Noto Sans Tamil -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            slMaroon: '#8D153A',
+            slMaroonDark: '#6B0E2B',
+            slGold: '#FFBE29',
+            slGoldLight: '#FFF4D6',
+            slTeal: '#00534E',
+            slTealDark: '#003B37',
+            slOrange: '#EB7400',
+          },
+          fontFamily: {
+            sans: ['Inter', '"Noto Sans Sinhala"', '"Noto Sans Tamil"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Custom subtle geometric pattern inspired by Sri Lankan official emblems */
+    .hero-pattern {
+      background-color: #8D153A;
+      background-image: radial-gradient(rgba(255, 190, 41, 0.14) 1.5px, transparent 1.5px),
+                        radial-gradient(rgba(0, 83, 78, 0.25) 1.5px, #8D153A 1.5px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+    .national-stripe {
+      background: linear-gradient(90deg, #00534E 0%, #00534E 20%, #EB7400 20%, #EB7400 40%, #8D153A 40%, #8D153A 100%);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-slMaroon selection:text-white">
+
+  <!-- Top Sri Lankan Flag Accent Bar -->
+  <div class="h-1.5 w-full national-stripe"></div>
+
+  <!-- Top Utility Bar: Trilingual Switcher & Accessibility -->
+  <div class="bg-slate-900 text-slate-200 text-xs sm:text-sm border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center space-x-3">
+        <span class="inline-flex items-center gap-1.5 font-medium text-slGold">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span data-i18n="govLabel">Official Government Portal • Sri Lanka</span>
+        </span>
+        <span class="hidden md:inline text-slate-500">|</span>
+        <a href="tel:+94112868441" class="hidden md:inline-flex items-center gap-1 hover:text-slGold transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          <span>+94 11 286 8441</span>
+        </a>
+      </div>
+
+      <!-- Language Switcher Buttons -->
+      <div class="flex items-center gap-1.5" role="group" aria-label="Language Switcher">
+        <span class="text-slate-400 mr-1 hidden sm:inline" data-i18n="selectLang">Language:</span>
+        <button onclick="setLanguage('si')" id="btn-si" class="lang-btn px-2.5 py-1 rounded-md font-medium transition text-xs bg-slate-800 hover:bg-slMaroon text-slate-200 border border-slate-700">
+          සිංහල
+        </button>
+        <button onclick="setLanguage('ta')" id="btn-ta" class="lang-btn px-2.5 py-1 rounded-md font-medium transition text-xs bg-slate-800 hover:bg-slMaroon text-slate-200 border border-slate-700">
+          தமிழ்
+        </button>
+        <button onclick="setLanguage('en')" id="btn-en" class="lang-btn px-2.5 py-1 rounded-md font-semibold transition text-xs bg-slGold text-slate-900 border border-slGold shadow-sm">
+          English
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Official Institutional Header -->
+  <header class="bg-white border-b border-slate-200 shadow-sm sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex items-center justify-between gap-4">
+        <!-- Crest & Title Block -->
+        <a href="#home" class="flex items-center gap-3.5 group focus:outline-none">
+          <!-- Custom SVG Emblem inspired by Sri Lankan State Emblem & Ballot Box -->
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-gradient-to-br from-slMaroon to-slMaroonDark p-2 flex items-center justify-center shadow-md border-2 border-slGold shrink-0 group-hover:scale-105 transition-transform">
+            <svg viewBox="0 0 64 64" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Dharma Chakra / Sun Halo -->
+              <circle cx="32" cy="24" r="14" stroke="#FFBE29" stroke-width="2.2" stroke-dasharray="3 2"/>
+              <circle cx="32" cy="24" r="9" stroke="#FFBE29" stroke-width="1.8"/>
+              <!-- Stylized Ballot Box & Check -->
+              <rect x="16" y="34" width="32" height="20" rx="3" fill="#00534E" stroke="#FFBE29" stroke-width="2"/>
+              <line x1="23" y1="39" x2="41" y2="39" stroke="#FFBE29" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M27 24L31 28L38 20" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Lotus Petals Base -->
+              <path d="M12 56C20 53 44 53 52 56" stroke="#FFBE29" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-[11px] sm:text-xs font-semibold tracking-wider uppercase text-slTeal">
+              මැතිවරණ කොමිෂන් සභාව • இலங்கைத் தேர்தல் ஆணைக்குழு
+            </p>
+            <h1 class="text-base sm:text-xl lg:text-2xl font-extrabold text-slMaroon tracking-tight leading-tight" data-i18n="orgTitle">
+              Election Commission of Sri Lanka
+            </h1>
+            <p class="text-[11px] text-slate-500 hidden sm:block" data-i18n="orgSub">
+              Independent Constitutional Body • Democratic Socialist Republic of Sri Lanka
+            </p>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden xl:flex items-center space-x-1" aria-label="Primary Navigation">
+          <a href="#home" class="px-3 py-2 rounded-lg text-sm font-semibold text-slMaroon bg-slGoldLight/70 hover:bg-slGoldLight transition" data-i18n="navHome">Home</a>
+          <a href="#about" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-slMaroon hover:bg-slate-100 transition" data-i18n="navAbout">About Commission</a>
+          <a href="#eservices" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-slMaroon hover:bg-slate-100 transition" data-i18n="navServices">e-Services</a>
+          <a href="#register" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-slMaroon hover:bg-slate-100 transition" data-i18n="navRegister">Electoral Register</a>
+          <a href="#notices" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-slMaroon hover:bg-slate-100 transition" data-i18n="navResults">Results & Data</a>
+          <a href="#contact" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-slMaroon hover:bg-slate-100 transition" data-i18n="navContact">Contact Us</a>
+        </nav>
+
+        <!-- Quick e-Services CTA & Mobile Menu Button -->
+        <div class="flex items-center gap-2">
+          <a href="#eservices" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slTeal hover:bg-slTealDark text-white text-sm font-semibold shadow-sm transition">
+            <span>ec.lk/es</span>
+            <svg class="w-4 h-4 text-slGold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+          <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="xl:hidden p-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 focus:outline-none" aria-label="Toggle Menu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobileMenu" class="hidden xl:hidden pt-3 pb-2 mt-3 border-t border-slate-100 space-y-1">
+        <a href="#home" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-slMaroon bg-slGoldLight/60" data-i18n="navHome">Home</a>
+        <a href="#about" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100" data-i18n="navAbout">About Commission</a>
+        <a href="#eservices" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100" data-i18n="navServices">e-Services</a>
+        <a href="#register" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100" data-i18n="navRegister">Electoral Register</a>
+        <a href="#notices" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100" data-i18n="navResults">Results & Data</a>
+        <a href="#contact" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100" data-i18n="navContact">Contact Us</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Live Announcement Ticker -->
+  <div class="bg-slGoldLight border-b border-amber-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm">
+      <div class="flex items-center gap-2.5">
+        <span class="px-2.5 py-0.5 rounded-md bg-slMaroon text-white font-bold text-xs uppercase tracking-wide shrink-0" data-i18n="noticeBadge">2026 Notice</span>
+        <p class="font-medium text-slate-800" data-i18n="tickerText">
+          2026 Annual Revision of Electoral Registers is now active. Verify your registration details online via e-Services.
+        </p>
+      </div>
+      <a href="#register" class="text-slMaroon font-bold hover:underline inline-flex items-center gap-1 shrink-0">
+        <span data-i18n="verifyNow">Verify Now</span>
+        <span>&rarr;</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- HERO BANNER & INTERACTIVE VOTER LOOKUP WIDGET -->
+  <section id="home" class="hero-pattern text-white relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        
+        <!-- Left Column: Welcome Message & Quick Links -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm text-slGold text-xs sm:text-sm font-semibold">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+            <span data-i18n="heroTag">Universal Franchise • Free & Fair Elections</span>
+          </div>
+
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight" data-i18n="heroTitle">
+            Strengthening Democracy Through Transparent Electoral Governance
+          </h2>
+
+          <p class="text-base sm:text-lg text-rose-100/95 max-w-2xl leading-relaxed" data-i18n="heroDesc">
+            Welcome to the official digital portal of the Election Commission of Sri Lanka. Access electoral register verification, polling division details, political party registries, and verified election statistics.
+          </p>
+
+          <!-- Quick Action Buttons -->
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#eservices" class="px-6 py-3.5 rounded-xl bg-slGold hover:bg-amber-400 text-slate-950 font-bold text-sm sm:text-base shadow-lg transition flex items-center gap-2">
+              <span data-i18n="btnExploreServices">Explore e-Services (ec.lk/es)</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </a>
+            <a href="#notices" class="px-6 py-3.5 rounded-xl bg-slTeal hover:bg-slTealDark border border-teal-500/40 text-white font-semibold text-sm sm:text-base shadow-md transition" data-i18n="btnGazettes">
+              2026 Gazettes & Notices
+            </a>
+          </div>
+
+          <!-- Key Trust Metrics -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/15 max-w-xl">
+            <div>
+              <p class="text-2xl sm:text-3xl font-extrabold text-slGold">22</p>
+              <p class="text-xs sm:text-sm text-rose-100" data-i18n="statDistricts">Electoral Districts</p>
+            </div>
+            <div>
+              <p class="text-2xl sm:text-3xl font-extrabold text-slGold">160</p>
+              <p class="text-xs sm:text-sm text-rose-100" data-i18n="statDivisions">Polling Divisions</p>
+            </div>
+            <div>
+              <p class="text-2xl sm:text-3xl font-extrabold text-slGold">17.1M+</p>
+              <p class="text-xs sm:text-sm text-rose-100" data-i18n="statVoters">Registered Electors</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Voter Registration Verification Widget -->
+        <div id="register" class="lg:col-span-5">
+          <div class="bg-white text-slate-800 rounded-2xl shadow-2xl border border-slate-200/80 overflow-hidden">
+            <div class="bg-slTeal px-6 py-4 flex items-center justify-between">
+              <div>
+                <span class="text-[11px] uppercase tracking-wider font-bold text-slGold block" data-i18n="widgetSub">2026 Electoral Register</span>
+                <h3 class="text-lg font-bold text-white" data-i18n="widgetTitle">Check Voter Registration</h3>
+              </div>
+              <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-slGold">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+              </div>
+            </div>
+
+            <form id="voterLookupForm" onsubmit="handleVoterLookup(event)" class="p-6 space-y-4">
+              <div>
+                <label for="nicInput" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5" data-i18n="nicLabel">
+                  National Identity Card (NIC) Number
+                </label>
+                <input
+                  type="text"
+                  id="nicInput"
+                  placeholder="e.g., 199512345678 or 951234567V"
+                  required
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-slMaroon focus:border-slMaroon transition"
+                />
+                <p class="text-[11px] text-slate-500 mt-1">Supports both 12-digit Smart NIC and 9-digit + V/X formats.</p>
+              </div>
+
+              <div>
+                <label for="districtSelect" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5" data-i18n="districtLabel">
+                  Electoral District
+                </label>
+                <select
+                  id="districtSelect"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 text-sm font-medium bg-white focus:outline-none focus:ring-2 focus:ring-slMaroon focus:border-slMaroon transition"
+                >
+                  <option value="Colombo">01 - Colombo</option>
+                  <option value="Gampaha">02 - Gampaha</option>
+                  <option value="Kalutara">03 - Kalutara</option>
+                  <option value="Kandy">04 - Kandy</option>
+                  <option value="Matale">05 - Matale</option>
+                  <option value="Nuwara Eliya">06 - Nuwara Eliya</option>
+                  <option value="Galle">07 - Galle</option>
+                  <option value="Matara">08 - Matara</option>
+                  <option value="Hambantota">09 - Hambantota</option>
+                  <option value="Jaffna">10 - Jaffna</option>
+                  <option value="Vanni">11 - Vanni</option>
+                  <option value="Batticaloa">12 - Batticaloa</option>
+                  <option value="Digamadulla">13 - Digamadulla</option>
+                  <option value="Trincomalee">14 - Trincomalee</option>
+                  <option value="Kurunegala">15 - Kurunegala</option>
+                  <option value="Puttalam">16 - Puttalam</option>
+                  <option value="Anuradhapura">17 - Anuradhapura</option>
+                  <option value="Polonnaruwa">18 - Polonnaruwa</option>
+                  <option value="Badulla">19 - Badulla</option>
+                  <option value="Monaragala">20 - Monaragala</option>
+                  <option value="Ratnapura">21 - Ratnapura</option>
+                  <option value="Kegalle">22 - Kegalle</option>
+                </select>
+              </div>
+
+              <div class="flex items-center gap-2 pt-1">
+                <button type="submit" class="w-full py-3.5 px-5 rounded-xl bg-slMaroon hover:bg-slMaroonDark text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+                  <svg class="w-4 h-4 text-slGold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  <span data-i18n="btnCheckStatus">Search Electoral Roll</span>
+                </button>
+              </div>
+
+              <!-- Demo Fill Helper -->
+              <div class="flex items-center justify-between text-xs text-slate-500 pt-1">
+                <span>Need a test NIC?</span>
+                <button type="button" onclick="fillDemoNIC()" class="text-slTeal font-semibold hover:underline">
+                  Fill Sample NIC (199824501823)
+                </button>
+              </div>
+            </form>
+
+            <!-- Dynamic Lookup Result Container -->
+            <div id="lookupResultBox" class="hidden px-6 pb-6">
+              <!-- Populated via JavaScript -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- KEY e-SERVICES CARDS GRID -->
+  <section id="eservices" class="py-16 lg:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-slTeal block mb-1.5" data-i18n="servicesTag">Digital Citizen Services • ec.lk/es</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900" data-i18n="servicesHeading">Key Electoral e-Services</h2>
+      </div>
+      <p class="text-sm text-slate-600 max-w-md" data-i18n="servicesDesc">
+        Access official online applications, submit claims or objections for the 2026 Electoral Register, and locate your designated polling center.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      
+      <!-- Card 1: Electoral Register Revision (2026/ER) -->
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-lg hover:border-slMaroon/40 transition group flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-xl bg-rose-50 text-slMaroon flex items-center justify-center group-hover:bg-slMaroon group-hover:text-white transition">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900">2026/ER</span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2">Electoral Register Revision</h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-5">
+            Inspect the 2026 draft electoral register, submit claims for inclusion, or file objections via Grama Niladhari division records.
+          </p>
+        </div>
+        <button onclick="openServiceModal('Electoral Register Revision (2026/ER)', 'Verify your household enumeration record under the 2026 Annual Revision cycle. Claims and objections can be submitted digitally using your NIC and Grama Niladhari Division code.')" class="inline-flex items-center gap-1.5 text-sm font-bold text-slMaroon group-hover:translate-x-1 transition-transform">
+          <span>Launch Service</span>
+          <span>&rarr;</span>
+        </button>
+      </div>
+
+      <!-- Card 2: Online Voter Registration -->
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-lg hover:border-slTeal/40 transition group flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-xl bg-teal-50 text-slTeal flex items-center justify-center group-hover:bg-slTeal group-hover:text-white transition">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-teal-100 text-slTeal">18+ Youth</span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2">Online Voter Registration</h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-5">
+            Sri Lankan citizens attaining 18 years of age can apply for inclusion in the Supplementary Electoral Register online.
+          </p>
+        </div>
+        <button onclick="openServiceModal('Online Voter Registration Portal', 'Citizens who have completed 18 years of age are eligible to register in the Supplementary Electoral Register published every four months. Prepare your NIC and residential address proof.')" class="inline-flex items-center gap-1.5 text-sm font-bold text-slTeal group-hover:translate-x-1 transition-transform">
+          <span>Apply Online</span>
+          <span>&rarr;</span>
+        </button>
+      </div>
+
+      <!-- Card 3: Polling Station Finder -->
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-lg hover:border-slMaroon/40 transition group flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center group-hover:bg-slGold group-hover:text-slate-900 transition">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700">GIS Map</span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2">Polling Station Finder</h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-5">
+            Find your assigned Polling District, Polling Division, and exact school or community hall polling station location.
+          </p>
+        </div>
+        <button onclick="openServiceModal('Polling Station & Division Locator', 'Enter your Electoral District and Grama Niladhari Division to view your designated Polling Station address, accessibility status, and serial register range.')" class="inline-flex items-center gap-1.5 text-sm font-bold text-slMaroon group-hover:translate-x-1 transition-transform">
+          <span>Find Station</span>
+          <span>&rarr;</span>
+        </button>
+      </div>
+
+      <!-- Card 4: Tell Commission (Complaint/Feedback Portal) -->
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-lg hover:border-slTeal/40 transition group flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-xl bg-rose-50 text-slMaroon flex items-center justify-center group-hover:bg-slMaroon group-hover:text-white transition">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"/></svg>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-slMaroon">24/7 Desk</span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2">Tell Commission Portal</h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-5">
+            Report election law violations, misuse of state resources, or submit public grievances directly to the Election Dispute Resolution Unit.
+          </p>
+        </div>
+        <button onclick="openServiceModal('Tell Commission — Dispute & Grievance Portal', 'Submit confidential complaints regarding election law violations, campaign finance compliance, or voter registration issues directly to the Election Secretariat.')" class="inline-flex items-center gap-1.5 text-sm font-bold text-slTeal group-hover:translate-x-1 transition-transform">
+          <span>Submit Report</span>
+          <span>&rarr;</span>
+        </button>
+      </div>
+
+      <!-- Card 5: Political Party Information -->
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-lg hover:border-slMaroon/40 transition group flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-xl bg-teal-50 text-slTeal flex items-center justify-center group-hover:bg-slTeal group-hover:text-white transition">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700">Directory</span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2">Political Party Information</h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-5">
+            Official directory of recognized political parties, approved party symbols, party secretaries, and annual audited financial disclosures.
+          </p>
+        </div>
+        <button onclick="openServiceModal('Recognized Political Parties Registry', 'Browse the official list of Recognized Political Parties in Sri Lanka, approved electoral symbols, party constitutions, and Regulation of Election Expenditure Act filings.')" class="inline-flex items-center gap-1.5 text-sm font-bold text-slMaroon group-hover:translate-x-1 transition-transform">
+          <span>View Parties</span>
+          <span>&rarr;</span>
+        </button>
+      </div>
+
+      <!-- Card 6: Election Results Archive -->
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-lg hover:border-slTeal/40 transition group flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center group-hover:bg-slGold group-hover:text-slate-900 transition">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-teal-100 text-slTeal">Open Data</span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2">Election Results Archive</h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-5">
+            Verified historical and recent Presidential, Parliamentary, Provincial Council, and Local Authorities election results by district.
+          </p>
+        </div>
+        <button onclick="openServiceModal('National Election Results Archive', 'Access verified polling division breakdowns, voter turnout percentages, and candidate preference vote summaries from 1947 to the present.')" class="inline-flex items-center gap-1.5 text-sm font-bold text-slTeal group-hover:translate-x-1 transition-transform">
+          <span>Explore Archive</span>
+          <span>&rarr;</span>
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- LEADERSHIP & COMMISSION MEMBERS SECTION -->
+  <section id="about" class="py-16 bg-white border-y border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-slMaroon block mb-2" data-i18n="commissionTag">Constitutional Mandate • Article 103</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-3" data-i18n="commissionHeading">Leadership & Commission Members</h2>
+        <p class="text-sm sm:text-base text-slate-600" data-i18n="commissionDesc">
+          Appointed by the President on the recommendation of the Constitutional Council to conduct free, fair, and credible elections across Sri Lanka.
+        </p>
+      </div>
+
+      <!-- Featured Chairman Card -->
+      <div class="max-w-3xl mx-auto mb-10">
+        <div class="bg-gradient-to-r from-slMaroon to-slMaroonDark rounded-2xl p-6 sm:p-8 text-white shadow-xl border-2 border-slGold/60 flex flex-col sm:flex-row items-center gap-6">
+          <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-white/10 border-2 border-slGold flex flex-col items-center justify-center shrink-0 shadow-inner">
+            <span class="text-2xl sm:text-3xl font-extrabold text-slGold">RM</span>
+            <span class="text-[10px] uppercase tracking-wider text-rose-100 mt-1">Chairman</span>
+          </div>
+          <div class="text-center sm:text-left space-y-2">
+            <span class="inline-block px-3 py-1 rounded-full bg-slGold text-slate-950 text-xs font-extrabold uppercase tracking-wider">
+              Chairman of the Election Commission
+            </span>
+            <h3 class="text-xl sm:text-2xl font-extrabold tracking-tight">Mr. R.M.A.L. Rathnayake</h3>
+            <p class="text-sm text-rose-100 leading-relaxed">
+              Chief Executive & Chairperson presiding over the Election Commission of Sri Lanka, overseeing national electoral administration, constitutional compliance, and institutional independence.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Four Commission Members Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Member 1 -->
+        <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 text-center hover:shadow-md transition">
+          <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-slTeal text-white font-bold text-lg flex items-center justify-center border-2 border-slGold">
+            MP
+          </div>
+          <span class="text-xs font-bold uppercase tracking-wider text-slTeal block mb-1">Commission Member</span>
+          <h4 class="text-base font-bold text-slate-900">Mr. M.A.P.C. Perera</h4>
+          <p class="text-xs text-slate-500 mt-2">Electoral Operations & Administration Oversight</p>
+        </div>
+
+        <!-- Member 2 -->
+        <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 text-center hover:shadow-md transition">
+          <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-slTeal text-white font-bold text-lg flex items-center justify-center border-2 border-slGold">
+            AF
+          </div>
+          <span class="text-xs font-bold uppercase tracking-wider text-slTeal block mb-1">Commission Member</span>
+          <h4 class="text-base font-bold text-slate-900">Mr. Ameer Faaiz</h4>
+          <p class="text-xs text-slate-500 mt-2">Legal Affairs & Dispute Resolution Oversight</p>
+        </div>
+
+        <!-- Member 3 -->
+        <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 text-center hover:shadow-md transition">
+          <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-slTeal text-white font-bold text-lg flex items-center justify-center border-2 border-slGold">
+            AS
+          </div>
+          <span class="text-xs font-bold uppercase tracking-wider text-slTeal block mb-1">Commission Member</span>
+          <h4 class="text-base font-bold text-slate-900">Ms. A. Shanmuganathan</h4>
+          <p class="text-xs text-slate-500 mt-2">Voter Inclusion & Public Outreach Oversight</p>
+        </div>
+
+        <!-- Member 4 -->
+        <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 text-center hover:shadow-md transition">
+          <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-slTeal text-white font-bold text-lg flex items-center justify-center border-2 border-slGold">
+            LD
+          </div>
+          <span class="text-xs font-bold uppercase tracking-wider text-slTeal block mb-1">Commission Member</span>
+          <h4 class="text-base font-bold text-slate-900">Prof. Lakshman Dissanayake</h4>
+          <p class="text-xs text-slate-500 mt-2">Demographic Research & Electoral Statistics</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LATEST NOTICES, CIRCULARS & MEDIA RELEASES + FAQ ACCORDION -->
+  <section id="notices" class="py-16 lg:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      
+      <!-- Left 7 Cols: Latest Notices, Circulars & Media Releases -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-slTeal block mb-1">Official Communications</span>
+            <h2 class="text-2xl font-extrabold text-slate-900">Notices, Circulars & Media Releases</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-slate-200 text-slate-700 text-xs font-bold">2026 Archive</span>
+        </div>
+
+        <div class="space-y-4">
+          <!-- Notice Item 1 -->
+          <article class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:border-slMaroon/50 transition">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-rose-100 text-slMaroon text-xs font-bold">Extraordinary Gazette • 2026/ER</span>
+              <time class="text-xs font-medium text-slate-500">December 2026</time>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-1.5">
+              Revision of Electoral Registers — 2026 Enumeration & Claim Period
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-3">
+              Public notification regarding the display of the 2026 Draft Electoral Register at District Election Offices, Divisional Secretariats, and Grama Niladhari offices island-wide.
+            </p>
+            <div class="flex items-center gap-4 text-xs font-bold">
+              <button onclick="openServiceModal('Circular: Revision of Electoral Registers 2026', 'All eligible citizens are requested to verify their names in the 2026 Draft Electoral Register. Forms for Claims (Form A) and Objections (Form B) are available online and at all District Election Offices.')" class="text-slMaroon hover:underline">Read Full Notice &rarr;</button>
+              <span class="text-slate-400">|</span>
+              <span class="text-slTeal">Trilingual PDF (SI / TA / EN)</span>
+            </div>
+          </article>
+
+          <!-- Notice Item 2 -->
+          <article class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:border-slTeal/50 transition">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-teal-100 text-slTeal text-xs font-bold">Media Release • Political Parties</span>
+              <time class="text-xs font-medium text-slate-500">November 2026</time>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-1.5">
+              Annual Recognition & Statutory Compliance of Political Parties — 2026
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-3">
+              Guidelines issued under the Parliamentary Elections Act and Regulation of Election Expenditure Act for recognized political parties submitting audited annual statements of accounts.
+            </p>
+            <div class="flex items-center gap-4 text-xs font-bold">
+              <button onclick="openServiceModal('Political Party Recognition & Compliance 2026', 'Recognized political parties must submit updated office-bearer lists, audited financial accounts, and party constitutions in accordance with statutory directives issued by the Commission.')" class="text-slTeal hover:underline">Read Media Release &rarr;</button>
+            </div>
+          </article>
+
+          <!-- Notice Item 3 -->
+          <article class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:border-slMaroon/50 transition">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-900 text-xs font-bold">Public Consultation</span>
+              <time class="text-xs font-medium text-slate-500">October 2026</time>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-1.5">
+              Stakeholder Consultation on Overseas Sri Lankan Voting Mechanisms
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-3">
+              Invitation for written submissions from civil society organizations, legal experts, and citizens regarding legal and logistical frameworks for migrant workers and overseas electors.
+            </p>
+            <div class="flex items-center gap-4 text-xs font-bold">
+              <button onclick="openServiceModal('Overseas Sri Lankan Voting Rights Consultation', 'The Election Commission invites policy proposals and technical recommendations to facilitate voting access for Sri Lankan citizens residing or employed abroad.')" class="text-slMaroon hover:underline">View Consultation Paper &rarr;</button>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Right 5 Cols: Voter Eligibility & Registration FAQ Accordion -->
+      <div class="lg:col-span-5 space-y-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-slMaroon block mb-1">Citizen Guide</span>
+          <h2 class="text-2xl font-extrabold text-slate-900">Voter Registration & FAQ</h2>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm divide-y divide-slate-200 overflow-hidden" id="faqAccordion">
+          
+          <!-- FAQ 1 -->
+          <div class="faq-item">
+            <button type="button" onclick="toggleFaq(0)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-3 hover:bg-slate-50 transition">
+              <span class="font-bold text-sm text-slate-900">1. Who is eligible to register as a voter in Sri Lanka?</span>
+              <svg class="faq-icon w-5 h-5 text-slMaroon shrink-0 transition-transform duration-200 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="faq-content px-5 pb-4 text-sm text-slate-600 leading-relaxed">
+              Every citizen of Sri Lanka who has attained the age of <strong>18 years</strong>, is not subject to any legal disqualification (such as unsoundness of mind or serving a specified prison sentence), and is an ordinary resident at the qualifying address on the qualifying date is eligible to be registered.
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="faq-item">
+            <button type="button" onclick="toggleFaq(1)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-3 hover:bg-slate-50 transition">
+              <span class="font-bold text-sm text-slate-900">2. What is the Supplementary Electoral Register?</span>
+              <svg class="faq-icon w-5 h-5 text-slMaroon shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="faq-content hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed">
+              Under the Registration of Electors (Amendment) Act, youth who turn 18 after the annual qualifying date are included in Supplementary Electoral Registers prepared every four months (Feb–May, Jun–Sep, and Oct–Jan), ensuring newly eligible youth can vote without waiting an entire year.
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="faq-item">
+            <button type="button" onclick="toggleFaq(2)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-3 hover:bg-slate-50 transition">
+              <span class="font-bold text-sm text-slate-900">3. How do I update my address after moving districts?</span>
+              <svg class="faq-icon w-5 h-5 text-slMaroon shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="faq-content hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed">
+              During the annual enumeration or claim period, notify your new Grama Niladhari and submit a registration application with your NIC and proof of residence (such as a utility bill or Grama Niladhari confirmation). Your previous entry will be automatically removed to prevent duplicate registration.
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="faq-item">
+            <button type="button" onclick="toggleFaq(3)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-3 hover:bg-slate-50 transition">
+              <span class="font-bold text-sm text-slate-900">4. What documents are valid at the Polling Station?</span>
+              <svg class="faq-icon w-5 h-5 text-slMaroon shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="faq-content hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed">
+              Voters must present one of the following valid identity documents: National Identity Card (NIC), Valid Passport, Valid Driving Licence, Senior Citizen Identity Card, Clergy Identity Card, or a Temporary Identity Card issued by the Election Commission.
+            </div>
+          </div>
+
+        </div>
+
+        <!-- District Election Offices Quick Banner -->
+        <div class="bg-slTeal rounded-2xl p-5 text-white flex items-center justify-between gap-4 shadow-md">
+          <div>
+            <h4 class="font-bold text-base text-slGold">25 District Election Offices</h4>
+            <p class="text-xs text-teal-100 mt-0.5">Need in-person assistance? Contact your District Deputy / Assistant Commissioner of Elections.</p>
+          </div>
+          <a href="#contact" class="px-4 py-2 rounded-xl bg-white text-slTeal font-bold text-xs shrink-0 hover:bg-slGoldLight transition">
+            Directory
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- OFFICIAL FOOTER -->
+  <footer id="contact" class="bg-slate-900 text-slate-300 border-t-4 border-slGold">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+        
+        <!-- Col 1: Secretariat Identity -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-slMaroon border border-slGold flex items-center justify-center text-slGold font-extrabold">
+              EC
+            </div>
+            <div>
+              <h3 class="text-base font-extrabold text-white leading-tight">Election Commission</h3>
+              <p class="text-xs text-slGold">Democratic Socialist Republic of Sri Lanka</p>
+            </div>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Committed to safeguarding universal franchise and conducting impartial, transparent, and inclusive elections in accordance with the Constitution of Sri Lanka.
+          </p>
+        </div>
+
+        <!-- Col 2: Election Secretariat Address -->
+        <div class="space-y-3">
+          <h4 class="text-sm font-bold uppercase tracking-wider text-white">Election Secretariat</h4>
+          <address class="not-italic text-sm text-slate-300 space-y-2">
+            <p class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-slGold mt-1 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              <span>Elections Secretariat,<br>Sarana Mawatha, Rajagiriya 10107,<br>Sri Lanka.</span>
+            </p>
+          </address>
+        </div>
+
+        <!-- Col 3: Official Hotlines & Email -->
+        <div class="space-y-3">
+          <h4 class="text-sm font-bold uppercase tracking-wider text-white">Contact & Hotlines</h4>
+          <ul class="text-sm space-y-2">
+            <li class="flex items-center gap-2.5">
+              <svg class="w-4 h-4 text-slGold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+              <span>+94 11 286 8441 / 8442 / 8443</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <svg class="w-4 h-4 text-slGold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              <a href="mailto:info@elections.gov.lk" class="hover:text-slGold transition">info@elections.gov.lk</a>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <svg class="w-4 h-4 text-slGold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+              <span>www.elections.gov.lk</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Quick Portals -->
+        <div class="space-y-3">
+          <h4 class="text-sm font-bold uppercase tracking-wider text-white">Quick Links</h4>
+          <ul class="text-sm space-y-2">
+            <li><a href="#register" class="hover:text-slGold transition">Electoral Register Check (2026)</a></li>
+            <li><a href="#eservices" class="hover:text-slGold transition">e-Services Portal (ec.lk/es)</a></li>
+            <li><a href="#about" class="hover:text-slGold transition">Commission Members</a></li>
+            <li><a href="#notices" class="hover:text-slGold transition">Gazettes & Media Releases</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <p>&copy; 2026 Election Commission of Sri Lanka. All Rights Reserved.</p>
+        <div class="flex items-center gap-4">
+          <span>Right to Information (RTI)</span>
+          <span>•</span>
+          <span>Privacy & Accessibility</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE SERVICE / NOTICE MODAL (Replaces alert) -->
+  <div id="serviceModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden animate-[fadeIn_0.15s_ease-out]">
+      <div class="bg-slMaroon px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-slGold"></span>
+          <h3 id="modalTitle" class="text-base sm:text-lg font-bold text-white">Official e-Service</h3>
+        </div>
+        <button onclick="closeServiceModal()" class="text-rose-200 hover:text-white p-1 rounded-lg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-6 space-y-4">
+        <p id="modalBody" class="text-sm text-slate-600 leading-relaxed"></p>
+        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 text-xs text-slate-600 space-y-1">
+          <p class="font-bold text-slate-800">Official Gateway: <span class="text-slTeal">https://eservices.elections.gov.lk (ec.lk/es)</span></p>
+          <p>Ensure you have your National Identity Card (NIC) number and active mobile number for OTP verification.</p>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button onclick="closeServiceModal()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm transition">
+            Close
+          </button>
+          <a href="#register" onclick="closeServiceModal()" class="px-5 py-2.5 rounded-xl bg-slTeal hover:bg-slTealDark text-white font-semibold text-sm transition">
+            Proceed to Lookup
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    // 1. Trilingual Content Dictionary (English, Sinhala, Tamil)
+    const translations = {
+      en: {
+        govLabel: "Official Government Portal • Sri Lanka",
+        selectLang: "Language:",
+        orgTitle: "Election Commission of Sri Lanka",
+        orgSub: "Independent Constitutional Body • Democratic Socialist Republic of Sri Lanka",
+        navHome: "Home",
+        navAbout: "About Commission",
+        navServices: "e-Services",
+        navRegister: "Electoral Register",
+        navResults: "Results & Data",
+        navContact: "Contact Us",
+        noticeBadge: "2026 Notice",
+        tickerText: "2026 Annual Revision of Electoral Registers is now active. Verify your registration details online via e-Services.",
+        verifyNow: "Verify Now",
+        heroTag: "Universal Franchise • Free & Fair Elections",
+        heroTitle: "Strengthening Democracy Through Transparent Electoral Governance",
+        heroDesc: "Welcome to the official digital portal of the Election Commission of Sri Lanka. Access electoral register verification, polling division details, political party registries, and verified election statistics.",
+        btnExploreServices: "Explore e-Services (ec.lk/es)",
+        btnGazettes: "2026 Gazettes & Notices",
+        statDistricts: "Electoral Districts",
+        statDivisions: "Polling Divisions",
+        statVoters: "Registered Electors",
+        widgetSub: "2026 Electoral Register",
+        widgetTitle: "Check Voter Registration",
+        nicLabel: "National Identity Card (NIC) Number",
+        districtLabel: "Electoral District",
+        btnCheckStatus: "Search Electoral Roll",
+        servicesTag: "Digital Citizen Services • ec.lk/es",
+        servicesHeading: "Key Electoral e-Services",
+        servicesDesc: "Access official online applications, submit claims or objections for the 2026 Electoral Register, and locate your designated polling center.",
+        commissionTag: "Constitutional Mandate • Article 103",
+        commissionHeading: "Leadership & Commission Members",
+        commissionDesc: "Appointed by the President on the recommendation of the Constitutional Council to conduct free, fair, and credible elections across Sri Lanka."
+      },
+      si: {
+        govLabel: "ශ්‍රී ලංකා රජයේ නිල වෙබ් අඩවිය",
+        selectLang: "භාෂාව:",
+        orgTitle: "මැතිවරණ කොමිෂන් සභාව",
+        orgSub: "ස්වාධීන ව්‍යවස්ථාපිත ආයතනය • ශ්‍රී ලංකා ප්‍රජාතාන්ත්‍රික සමාජවාදී ජනරජය",
+        navHome: "මුල් පිටුව",
+        navAbout: "කොමිෂන් සභාව",
+        navServices: "විද්‍යුත් සේවා",
+        navRegister: "ඡන්ද හිමි නාමලේඛනය",
+        navResults: "ප්‍රතිඵල සහ දත්ත",
+        navContact: "අප අමතන්න",
+        noticeBadge: "2026 නිවේදනය",
+        tickerText: "2026 වාර්ෂික ඡන්ද හිමි නාමලේඛන ප්‍රතිශෝධන කටයුතු දැන් ක්‍රියාත්මකයි. ඔබගේ ලියාපදිංචි තොරතුරු මාර්ගගතව පරීක්ෂා කරන්න.",
+        verifyNow: "දැන් පරීක්ෂා කරන්න",
+        heroTag: "සර්වජන ඡන්ද බලය • නිදහස් හා සාධාරණ මැතිවරණ",
+        heroTitle: "විනිවිද පෙනෙන මැතිවරණ පාලනයක් තුළින් ප්‍රජාතන්ත්‍රවාදය ශක්තිමත් කිරීම",
+        heroDesc: "ශ්‍රී ලංකා මැතිවරණ කොමිෂන් සභාවේ නිල ඩිජිටල් ද්වාරය වෙත සාදරයෙන් පිළිගනිමු. ඡන්ද හිමි නාමලේඛන තොරතුරු, ඡන්ද මධ්‍යස්ථාන සහ නිල මැතිවරණ ප්‍රතිඵල වෙත පිවිසෙන්න.",
+        btnExploreServices: "විද්‍යුත් සේවා (ec.lk/es)",
+        btnGazettes: "2026 ගැසට් සහ නිවේදන",
+        statDistricts: "මැතිවරණ දිස්ත්‍රික්ක",
+        statDivisions: "ඡන්ද බලප්‍රදේශ",
+        statVoters: "ලියාපදිංචි ඡන්දදායකයින්",
+        widgetSub: "2026 ඡන්ද හිමි නාමලේඛනය",
+        widgetTitle: "ඡන්දදායක ලියාපදිංචිය පරීක්ෂා කරන්න",
+        nicLabel: "ජාතික හැඳුනුම්පත් අංකය (NIC)",
+        districtLabel: "මැතිවරණ දිස්ත්‍රික්කය",
+        btnCheckStatus: "නාමලේඛනය පරීක්ෂා කරන්න",
+        servicesTag: "ඩිජිටල් පුරවැසි සේවා • ec.lk/es",
+        servicesHeading: "ප්‍රධාන මැතිවරණ විද්‍යුත් සේවා",
+        servicesDesc: "2026 ඡන්ද හිමි නාමලේඛනය සඳහා හිමිකම් හෝ විරෝධතා ඉදිරිපත් කිරීමට සහ ඔබගේ ඡන්ද මධ්‍යස්ථානය සොයා ගැනීමට නිල මාර්ගගත සේවාවන් භාවිතා කරන්න.",
+        commissionTag: "ව්‍යවස්ථාපිත බලය • 103 වන වගන්තිය",
+        commissionHeading: "නායකත්වය සහ කොමිෂන් සභා සාමාජිකයින්",
+        commissionDesc: "නිදහස්, සාධාරණ හා විශ්වසනීය මැතිවරණ පැවැත්වීම සඳහා ආණ්ඩුක්‍රම ව්‍යවස්ථා සභාවේ නිර්දේශය මත පත් කරන ලද සාමාජිකයින්."
+      },
+      ta: {
+        govLabel: "இலங்கை அரசாங்கத்தின் உத்தியோகபூர்வ இணையதளம்",
+        selectLang: "மொழி:",
+        orgTitle: "இலங்கைத் தேர்தல் ஆணைக்குழு",
+        orgSub: "சுயாதீன அரசியலமைப்பு நிறுவனம் • இலங்கை சனநாயக சோசலிசக் குடியரசு",
+        navHome: "முகப்பு",
+        navAbout: "ஆணைக்குழு பற்றி",
+        navServices: "மின்-சேவைகள்",
+        navRegister: "வாக்காளர் இடாப்பு",
+        navResults: "முடிவுகள் & தரவு",
+        navContact: "தொடர்பு கொள்ள",
+        noticeBadge: "2026 அறிவிப்பு",
+        tickerText: "2026 வருடாந்த வாக்காளர் இடாப்பு மீளாய்வு நடவடிக்கைகள் ஆரம்பமாகியுள்ளன. உங்கள் பதிவு விபரங்களை இணையவழியில் சரிபார்க்கவும்.",
+        verifyNow: "இப்போது சரிபார்க்கவும்",
+        heroTag: "சர்வஜன வாக்குரிமை • சுதந்திரமானதும் நியாயமானதுமான தேர்தல்கள்",
+        heroTitle: "வெளிப்படையான தேர்தல் நிர்வாகத்தின் மூலம் ஜனநாயகத்தை வலுப்படுத்தல்",
+        heroDesc: "இலங்கைத் தேர்தல் ஆணைக்குழுவின் உத்தியோகபூர்வ டிஜிட்டல் தளத்திற்கு நல்வரவு. வாக்காளர் இடாப்பு சரிபார்ப்பு, வாக்களிப்பு நிலைய விபரங்கள் மற்றும் தேர்தல் முடிவுகளைப் பெறுங்கள்.",
+        btnExploreServices: "மின்-சேவைகள் (ec.lk/es)",
+        btnGazettes: "2026 வர்த்தமானிகள் & அறிவிப்புகள்",
+        statDistricts: "தேர்தல் மாவட்டங்கள்",
+        statDivisions: "வாக்களிப்புத் தொகுதிகள்",
+        statVoters: "பதிவுசெய்யப்பட்ட வாக்காளர்கள்",
+        widgetSub: "2026 வாக்காளர் இடாப்பு",
+        widgetTitle: "வாக்காளர் பதிவைச் சரிபார்க்கவும்",
+        nicLabel: "தேசிய அடையாள அட்டை இலக்கம் (NIC)",
+        districtLabel: "தேர்தல் மாவட்டம்",
+        btnCheckStatus: "இடாப்பில் தேடுக",
+        servicesTag: "டிஜிட்டல் பிரஜைகள் சேவைகள் • ec.lk/es",
+        servicesHeading: "முக்கிய தேர்தல் மின்-சேவைகள்",
+        servicesDesc: "2026 வாக்காளர் இடாப்பிற்கான கோரிக்கைகள் அல்லது ஆட்சேபனைகளைச் சமர்ப்பிக்கவும், உங்கள் வாக்களிப்பு நிலையத்தைக் கண்டறியவும் உத்தியோகபூர்வ இணைய சேவைகளைப் பயன்படுத்தவும்.",
+        commissionTag: "அரசியலமைப்பு ஆணை • உறுப்புரை 103",
+        commissionHeading: "தலைமைத்துவம் மற்றும் ஆணைக்குழு உறுப்பினர்கள்",
+        commissionDesc: "சுதந்திரமானதும் நியாயமானதுமான தேர்தல்களை நடத்துவதற்காக அரசியலமைப்புப் பேரவையின் பரிந்துரையின் பேரில் நியமிக்கப்பட்ட உறுப்பினர்கள்."
+      }
+    };
+
+    // Switch UI Language cleanly
+    function setLanguage(lang) {
+      const dict = translations[lang] || translations.en;
+      document.documentElement.lang = lang;
+
+      // Update text content for all tagged elements
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+
+      // Highlight active language button
+      ['si', 'ta', 'en'].forEach((code) => {
+        const btn = document.getElementById(`btn-${code}`);
+        if (code === lang) {
+          btn.className = "lang-btn px-2.5 py-1 rounded-md font-semibold transition text-xs bg-slGold text-slate-900 border border-slGold shadow-sm";
+        } else {
+          btn.className = "lang-btn px-2.5 py-1 rounded-md font-medium transition text-xs bg-slate-800 hover:bg-slMaroon text-slate-200 border border-slate-700";
+        }
+      });
+    }
+
+    // Mobile Navigation Toggle
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.toggle('hidden');
+    }
+
+    // Fill Sample NIC for quick demonstration
+    function fillDemoNIC() {
+      document.getElementById('nicInput').value = '199824501823';
+      document.getElementById('districtSelect').value = 'Colombo';
+    }
+
+    // Interactive Voter Registration Lookup Simulator
+    function handleVoterLookup(event) {
+      event.preventDefault();
+      const rawNic = document.getElementById('nicInput').value.trim().toUpperCase();
+      const district = document.getElementById('districtSelect').value;
+      const resultBox = document.getElementById('lookupResultBox');
+
+      // Validate Sri Lankan NIC Format (9 digits + V/X OR 12 digits)
+      const nicRegex = /^([0-9]{9}[VX]|[0-9]{12})$/;
+      resultBox.classList.remove('hidden');
+
+      if (!nicRegex.test(rawNic)) {
+        resultBox.innerHTML = `
+          <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-xs space-y-1">
+            <p class="font-bold flex items-center gap-1.5 text-slMaroon">
+              <span>&#9888; Invalid NIC Format</span>
+            </p>
+            <p>Please enter a valid 12-digit Smart NIC (e.g., 199824501823) or 9-digit old NIC ending with V or X (e.g., 951234567V).</p>
+          </div>
+        `;
+        return;
+      }
+
+      // Generate deterministic official-looking polling details from NIC & District
+      const divisionMap = {
+        'Colombo': 'Maharagama (Polling Division 08)',
+        'Gampaha': 'Kelaniya (Polling Division 11)',
+        'Kandy': 'Senkadagala (Polling Division 05)',
+        'Galle': 'Galle Four Gravets (Polling Division 03)',
+        'Jaffna': 'Nallur (Polling Division 06)',
+        'Kurunegala': 'Kurunegala (Polling Division 04)'
+      };
+      const pollingDiv = divisionMap[district] || `${district} Central (Polling Division 02)`;
+      const serialNo = (parseInt(rawNic.slice(-4).replace(/\D/g, '42'), 10) % 850) + 105;
+
+      resultBox.innerHTML = `
+        <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-slate-800 space-y-2.5">
+          <div class="flex items-center justify-between border-b border-emerald-200 pb-2">
+            <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-slTeal uppercase">
+              <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+              Registered Elector (2026 Roll)
+            </span>
+            <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-white border border-emerald-200">${rawNic}</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div>
+              <span class="text-slate-500 block">Electoral District</span>
+              <span class="font-bold text-slate-900">${district}</span>
+            </div>
+            <div>
+              <span class="text-slate-500 block">Register Serial No.</span>
+              <span class="font-bold text-slate-900">#${serialNo}</span>
+            </div>
+            <div class="col-span-2">
+              <span class="text-slate-500 block">Polling Division & Center</span>
+              <span class="font-bold text-slate-900">${pollingDiv} — Vidyalaya Hall No. 01</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // FAQ Accordion Toggle
+    function toggleFaq(index) {
+      const items = document.querySelectorAll('.faq-item');
+      items.forEach((item, idx) => {
+        const content = item.querySelector('.faq-content');
+        const icon = item.querySelector('.faq-icon');
+        if (idx === index) {
+          const isHidden = content.classList.contains('hidden');
+          content.classList.toggle('hidden');
+          icon.classList.toggle('rotate-180', isHidden);
+        } else {
+          content.classList.add('hidden');
+          icon.classList.remove('rotate-180');
+        }
+      });
+    }
+
+    // Modal Controls
+    function openServiceModal(title, description) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').textContent = description;
+      document.getElementById('serviceModal').classList.remove('hidden');
+    }
+
+    function closeServiceModal() {
+      document.getElementById('serviceModal').classList.add('hidden');
+    }
+
+    // Close modal on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeServiceModal();
+    });
+  </script>
+</body>
+</html>
